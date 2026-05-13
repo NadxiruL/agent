@@ -6,7 +6,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/awanpanel/agent/internal"
+	"github.com/NadxiruL/agent/internal"
 )
 
 func Info(version string) {

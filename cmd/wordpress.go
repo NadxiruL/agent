@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/awanpanel/agent/internal"
+	"github.com/NadxiruL/agent/internal"
 )
 
 func WpInstall(domain, phpVersion, dbName, dbUser, dbPass, title, adminUser, adminEmail, adminPass string) {

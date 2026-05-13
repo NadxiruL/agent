@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"regexp"
 
-	"github.com/awanpanel/agent/internal"
+	"github.com/NadxiruL/agent/internal"
 )
 
 func DbCreate(name, user, pass string) {

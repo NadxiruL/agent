@@ -8,7 +8,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/awanpanel/agent/internal"
+	"github.com/NadxiruL/agent/internal"
 )
 
 func Stats() {

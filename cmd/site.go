@@ -5,7 +5,7 @@ import (
 	"os"
 	"regexp"
 
-	"github.com/awanpanel/agent/internal"
+	"github.com/NadxiruL/agent/internal"
 )
 
 func SiteCreate(domain, siteType string) {

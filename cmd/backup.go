@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/awanpanel/agent/internal"
+	"github.com/NadxiruL/agent/internal"
 )
 
 func DbBackup(dbName, dbUser, dbPass, outputPath string) {

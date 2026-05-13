@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/awanpanel/agent/cmd"
+	"github.com/NadxiruL/agent/cmd"
 )
 
 func main() {

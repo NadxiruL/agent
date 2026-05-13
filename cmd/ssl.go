@@ -3,7 +3,7 @@ package cmd
 import (
 	"os"
 
-	"github.com/awanpanel/agent/internal"
+	"github.com/NadxiruL/agent/internal"
 )
 
 func SslInstall(domain string) {
