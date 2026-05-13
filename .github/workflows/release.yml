@@ -1,0 +1,57 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.22'
+          cache: true
+
+      - name: Install nfpm
+        run: go install github.com/goreleaser/nfpm/v2/cmd/nfpm@latest
+
+      - name: Build and package
+        run: |
+          VERSION=$(echo "${{ github.ref_name }}" | sed 's/^v//')
+
+          mkdir -p dist
+
+          # Compile for both architectures
+          GOOS=linux GOARCH=amd64 go build -ldflags="-X main.AgentVersion=${VERSION}" -o dist/agent-linux-amd64 .
+          GOOS=linux GOARCH=arm64 go build -ldflags="-X main.AgentVersion=${VERSION}" -o dist/agent-linux-arm64 .
+
+          # Package amd64 .deb
+          cp dist/agent-linux-amd64 dist/agent
+          ARCH=amd64 VERSION=${VERSION} nfpm package --config nfpm.yaml --packager deb \
+            --target dist/awanpanel-agent_${VERSION}_amd64.deb
+          rm dist/agent
+
+          # Package arm64 .deb
+          cp dist/agent-linux-arm64 dist/agent
+          ARCH=arm64 VERSION=${VERSION} nfpm package --config nfpm.yaml --packager deb \
+            --target dist/awanpanel-agent_${VERSION}_arm64.deb
+          rm dist/agent
+
+          echo "VERSION=${VERSION}" >> $GITHUB_ENV
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            dist/awanpanel-agent_${{ env.VERSION }}_amd64.deb
+            dist/awanpanel-agent_${{ env.VERSION }}_arm64.deb
+            dist/agent-linux-amd64
+            dist/agent-linux-arm64

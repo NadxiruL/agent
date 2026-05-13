@@ -1,0 +1,17 @@
+name: awanpanel-agent
+arch: "${ARCH}"
+platform: linux
+version: "${VERSION}"
+maintainer: AwanPanel <hello@awanpanel.com>
+description: AwanPanel server agent — manages sites, databases, SSL, and daemons.
+homepage: https://awanpanel.com
+license: MIT
+
+contents:
+  - src: dist/agent
+    dst: /usr/local/bin/agent
+    file_info:
+      mode: 0755
+
+scripts:
+  postinstall: scripts/postinstall.sh
