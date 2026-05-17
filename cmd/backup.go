@@ -36,14 +36,29 @@ MYSQL_PWD=%s $MYSQLDUMP --single-transaction --routines --triggers %s | gzip > %
 	})
 }
 
-func SiteBackup(domain, outputPath string) {
-	internal.AppendLog("INFO", fmt.Sprintf("agent site-backup %s called", domain))
+// SiteBackup archives the site webroot.
+// format: "tar.gz" (default, compressed) or "tar" (uncompressed).
+// sinceTimestamp: when non-empty, only include files newer than this timestamp (incremental).
+func SiteBackup(domain, outputPath, format, sinceTimestamp string) {
+	internal.AppendLog("INFO", fmt.Sprintf("agent site-backup %s called (format=%s incremental=%v)", domain, format, sinceTimestamp != ""))
 	validateDomain(domain)
 
 	webroot := "/var/www/" + domain + "/current"
 
+	tarFlags := "-czf"
+	if format == "tar" {
+		tarFlags = "-cf"
+	}
+
+	sinceFlag := ""
+	if sinceTimestamp != "" {
+		sinceFlag = "--newer-mtime=" + internal.ShellQuote(sinceTimestamp) + " "
+	}
+
 	script := fmt.Sprintf(
-		`tar --exclude=./node_modules --exclude=./vendor --exclude=./.git -czf %s -C %s .`,
+		`tar --exclude=./node_modules --exclude=./vendor --exclude=./.git %s%s %s -C %s .`,
+		sinceFlag,
+		tarFlags,
 		internal.ShellQuote(outputPath),
 		internal.ShellQuote(webroot),
 	)
