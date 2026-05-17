@@ -145,6 +145,28 @@ func main() {
 		}
 		cmd.FirewallDelete(os.Args[2], os.Args[3], os.Args[4], from)
 
+	case "wp-cache-enable":
+		requireArg("site_id", 3)
+		requireArg("domain", 4)
+		cmd.WpCacheEnable(os.Args[2], os.Args[3])
+	case "wp-redis-enable":
+		requireArg("domain", 3)
+		requireArg("php_version", 4)
+		requireArg("redis_prefix", 5)
+		cmd.WpRedisEnable(os.Args[2], os.Args[3], os.Args[4])
+	case "wp-redis-disable":
+		requireArg("domain", 3)
+		requireArg("php_version", 4)
+		cmd.WpRedisDisable(os.Args[2], os.Args[3])
+	case "wp-cache-purge":
+		requireArg("site_id", 3)
+		requireArg("domain", 4)
+		requireArg("php_version", 5)
+		cmd.WpCachePurge(os.Args[2], os.Args[3], os.Args[4])
+	case "wp-cache-disable":
+		requireArg("site_id", 3)
+		cmd.WpCacheDisable(os.Args[2])
+
 	case "--version", "-v":
 		fmt.Println(AgentVersion)
 	default:
@@ -174,4 +196,9 @@ func printUsage() {
 	fmt.Println("  wp-install <domain> <php_version> <db_name> <db_user> <db_pass> <title> <admin_user> <admin_email> <admin_pass>")
 	fmt.Println("  db-backup <db_name> <db_user> <db_pass> <output_path>")
 	fmt.Println("  site-backup <domain> <output_path> [format: tar|tar.gz] [since_timestamp]")
+	fmt.Println("  wp-cache-enable <site_id> <domain>")
+	fmt.Println("  wp-redis-enable <domain> <php_version> <redis_prefix>")
+	fmt.Println("  wp-redis-disable <domain> <php_version>")
+	fmt.Println("  wp-cache-purge <site_id> <domain> <php_version>")
+	fmt.Println("  wp-cache-disable <site_id>")
 }
