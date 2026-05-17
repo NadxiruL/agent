@@ -18,6 +18,7 @@ func DbCreate(name, user, pass string) {
 		"if [ -z \"$MYSQL\" ]; then echo 'mysql/mariadb client not found' >&2; exit 1; fi\n" +
 		"$MYSQL -e 'CREATE DATABASE IF NOT EXISTS `" + name + "` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;'\n" +
 		"$MYSQL -e \"CREATE USER IF NOT EXISTS '" + user + "'@'localhost' IDENTIFIED BY '" + pass + "';\"\n" +
+		"$MYSQL -e \"ALTER USER '" + user + "'@'localhost' IDENTIFIED BY '" + pass + "';\"\n" +
 		"$MYSQL -e 'GRANT ALL PRIVILEGES ON `" + name + "`.* TO `" + user + "`@`localhost`;'\n" +
 		"$MYSQL -e 'FLUSH PRIVILEGES;'\n"
 	internal.RunShell(script)
